@@ -1,9 +1,10 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>SplitBill</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -58,12 +59,176 @@ body {
   margin-bottom: 2.25rem;
   padding-bottom: 1.25rem;
   border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 .brand-title {
   font-family: var(--font-serif);
   font-size: 2.4rem;
   font-weight: 400;
   letter-spacing: -0.01em;
+  color: #ffffff;
+}
+.btn-reset {
+  background: var(--accent2-soft);
+  border: 1px solid var(--accent2-border);
+  color: var(--accent2);
+  border-radius: 6px;
+  padding: 0.38rem 0.75rem;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  transition: all 0.2s;
+}
+.btn-reset:hover {
+  color: #ffffff;
+  border-color: var(--accent2-border-bright);
+  background: rgba(165, 180, 252, 0.2);
+}
+
+/* ── Unassigned Item Warnings ── */
+.item-row.unassigned {
+  border-color: rgba(245, 158, 11, 0.45);
+}
+.item-row.highlight-pulse {
+  animation: itemHighlightPulse 2s ease-out;
+}
+@keyframes itemHighlightPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.85);
+    border-color: #f59e0b;
+  }
+  35% {
+    box-shadow: 0 0 0 10px rgba(245, 158, 11, 0.3);
+    border-color: #f59e0b;
+    background-color: rgba(245, 158, 11, 0.08);
+  }
+  70% {
+    box-shadow: 0 0 0 14px rgba(245, 158, 11, 0);
+    border-color: #f59e0b;
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0);
+    border-color: rgba(245, 158, 11, 0.45);
+  }
+}
+.unassigned-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: 0.74rem;
+  color: #fbbf24;
+  font-weight: 500;
+  margin-left: auto;
+}
+.summary-warning-bar {
+  background: var(--surface-raised);
+  border: 1px solid rgba(245, 158, 11, 0.22);
+  border-left: 3px solid #f59e0b;
+  border-radius: 6px;
+  padding: 0.8rem 1rem;
+  margin-bottom: 1.25rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+.summary-warning-header {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  line-height: 1.4;
+}
+.summary-warning-header .warning-icon {
+  color: #f59e0b;
+  flex-shrink: 0;
+}
+.summary-warning-header .warning-strong {
+  color: #ffffff;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.summary-warning-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding-left: 1.45rem;
+}
+.btn-orphan-jump {
+  background: #18181b;
+  border: 1px solid #27272a;
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0.28rem 0.65rem;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  white-space: nowrap;
+}
+.btn-orphan-jump:hover {
+  background: #27272a;
+  border-color: var(--accent2);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+.btn-orphan-jump:active {
+  transform: translateY(0);
+}
+.btn-orphan-jump .orphan-name {
+  color: #ffffff;
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.btn-orphan-jump .orphan-price {
+  color: var(--accent2);
+  font-weight: 600;
+  font-feature-settings: 'tnum';
+}
+.btn-orphan-jump svg {
+  color: var(--accent2);
+  transition: transform 0.15s ease;
+}
+.btn-orphan-jump:hover svg {
+  transform: translateY(-1px);
+}
+.orphan-badge-items {
+  background: #18181b;
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  color: var(--text-muted);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  padding: 0.22rem 0.6rem;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: all 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+.orphan-badge-items .badge-count {
+  color: #f59e0b;
+  font-weight: 700;
+}
+.orphan-badge-items svg {
+  color: #f59e0b;
+}
+.orphan-badge-items:hover {
+  background: #27272a;
+  border-color: #f59e0b;
   color: #ffffff;
 }
 
@@ -81,6 +246,9 @@ body {
 }
 .section-header {
   margin-bottom: 1.2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 .section-title {
   font-family: var(--font-serif);
@@ -193,8 +361,18 @@ body {
 .item-inputs {
   display: grid;
   grid-template-columns: 1fr 135px 36px;
+  grid-template-areas: "name price del";
   gap: 0.6rem;
   align-items: center;
+}
+.item-name-input {
+  grid-area: name;
+}
+.item-inputs .price-box {
+  grid-area: price;
+}
+.btn-del-item {
+  grid-area: del;
 }
 .input-field {
   background: var(--surface-input);
@@ -500,6 +678,407 @@ body {
   justify-content: space-between;
 }
 
+/* ── Card Paid & Net Balance ── */
+.res-card-paid-row {
+  margin-top: 0.75rem;
+  padding-top: 0.65rem;
+  border-top: 1px dashed var(--border-subtle);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+.paid-label {
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+.price-box-sm {
+  width: 115px;
+}
+.price-box-sm .currency-symbol {
+  font-size: 0.82rem;
+  left: 0.55rem;
+  padding: 0;
+}
+.price-box-sm .input-field {
+  padding: 0.32rem 0.5rem 0.32rem 1.6rem;
+  font-size: 0.85rem;
+  height: 32px;
+}
+.res-card-net {
+  margin-top: 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-align: right;
+  min-height: 1.1rem;
+}
+.net-status.get-back {
+  color: #34d399;
+}
+.net-status.owes {
+  color: #f87171;
+}
+.net-status.settled {
+  color: var(--text-dim);
+}
+
+/* ── Settlement Section ── */
+.settlement-card {
+  margin-top: 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1.15rem 1.25rem;
+}
+.settlement-change-card {
+  background: var(--surface-raised);
+  border: 1px solid rgba(52, 211, 153, 0.25);
+  border-radius: 6px;
+  padding: 0.75rem 0.9rem;
+  margin-bottom: 0.85rem;
+}
+.settlement-change-header {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #34d399;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.45rem;
+}
+.settlement-change-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+}
+.settlement-change-list strong {
+  color: #ffffff;
+}
+.settlement-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.85rem;
+}
+.settlement-title {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+.settlement-badge {
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 0.2rem 0.55rem;
+  border-radius: 9999px;
+  background: var(--surface-raised);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+.settlement-badge.paid-full {
+  color: #34d399;
+  border-color: rgba(52, 211, 153, 0.35);
+  background: rgba(52, 211, 153, 0.08);
+}
+.settlement-badge.paid-partial {
+  color: #fbbf24;
+  border-color: rgba(251, 191, 36, 0.35);
+  background: rgba(251, 191, 36, 0.08);
+}
+.settlement-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.65rem;
+  margin-bottom: 1rem;
+}
+.settlement-meta-item {
+  background: var(--surface-raised);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  padding: 0.55rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+.settlement-meta-item .lbl {
+  font-size: 0.72rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+.settlement-meta-item .val {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+.settlement-meta-item .accent-green {
+  color: #34d399;
+}
+.settlement-meta-item .accent-warn {
+  color: #f87171;
+}
+.settlement-transfers-title {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 600;
+  margin-bottom: 0.55rem;
+}
+.settlement-transfers {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+.settlement-transfer-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.6rem 0.8rem;
+  background: var(--surface-raised);
+  border: 1px solid var(--border-subtle);
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+.transfer-direction {
+  color: var(--text-muted);
+}
+.transfer-direction strong {
+  color: #ffffff;
+}
+.transfer-amount {
+  font-weight: 600;
+  color: var(--accent2);
+}
+.settlement-empty-tip {
+  font-size: 0.82rem;
+  color: var(--text-dim);
+  line-height: 1.45;
+}
+
+/* ── WhatsApp Copy Button ── */
+.btn-whatsapp {
+  width: 100%;
+  margin-top: 1rem;
+  padding: 0.85rem 1.25rem;
+  background: var(--surface-raised);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  transition: all 0.2s ease;
+}
+.btn-whatsapp:hover {
+  background: #1a1a1a;
+  border-color: var(--border-hover);
+  color: #ffffff;
+}
+.btn-whatsapp:active {
+  transform: scale(0.99);
+}
+
+/* ── Toast Notification ── */
+.copy-toast {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: #18181b;
+  color: #ffffff;
+  border: 1px solid #27272a;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+  padding: 0.65rem 1.15rem;
+  border-radius: 9999px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 9999;
+}
+.copy-toast.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+/* ── Floating Jump-to-Summary Button ── */
+.btn-floating-summary {
+  position: fixed;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  z-index: 950;
+  background: rgba(14, 14, 16, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(165, 180, 252, 0.4);
+  color: #ffffff;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.55rem 0.95rem;
+  border-radius: 9999px;
+  box-shadow: 0 8px 24px -4px rgba(0, 0, 0, 0.7);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: opacity 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+              background 0.15s, border-color 0.15s;
+  opacity: 1;
+  transform: translateY(0);
+}
+.btn-floating-summary:hover {
+  background: rgba(24, 24, 28, 0.98);
+  border-color: var(--accent2);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px -4px rgba(0, 0, 0, 0.85);
+}
+.btn-floating-summary:active {
+  transform: translateY(0);
+}
+.btn-floating-summary .jump-label {
+  color: #ffffff;
+  letter-spacing: -0.01em;
+}
+.btn-floating-summary .jump-dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+}
+.btn-floating-summary .jump-total {
+  color: var(--accent2);
+  font-weight: 700;
+}
+.btn-floating-summary svg {
+  color: var(--accent2);
+  transition: transform 0.2s ease;
+}
+.btn-floating-summary:hover svg {
+  transform: translateY(2px);
+}
+.btn-floating-summary.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(16px);
+}
+
+/* ── In-App Modal Dialog ── */
+.modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.78);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  z-index: 10000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+.modal-backdrop.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+.modal-dialog {
+  background: var(--surface-raised);
+  border: 1px solid var(--border-hover);
+  border-radius: 12px;
+  max-width: 400px;
+  width: 100%;
+  padding: 1.4rem 1.5rem;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.7);
+  transform: scale(0.95);
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.modal-backdrop.open .modal-dialog {
+  transform: scale(1);
+}
+.modal-header {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+.modal-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.modal-title {
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+.modal-body {
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-bottom: 1.4rem;
+}
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.65rem;
+}
+.btn-modal {
+  padding: 0.52rem 1rem;
+  border-radius: 6px;
+  font-family: var(--font-sans);
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+.btn-modal-cancel {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+}
+.btn-modal-cancel:hover {
+  background: var(--surface-input);
+  color: #ffffff;
+  border-color: var(--border-hover);
+}
+.btn-modal-confirm {
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  color: #ffffff;
+  font-weight: 600;
+}
+.btn-modal-confirm:hover {
+  background: #f43f5e;
+  border-color: #f43f5e;
+}
+
 /* Footer */
 .site-footer {
   margin-top: 3.5rem;
@@ -514,13 +1093,62 @@ body {
 
 @media (max-width: 600px) {
   body { padding: 1.25rem 0.85rem 4rem; }
+  .section { padding: 1.15rem 0.95rem; }
   .totals-bar { grid-template-columns: repeat(2, 1fr); gap: 0.85rem; }
-  .item-inputs { grid-template-columns: 1fr 110px 40px; }
   .taxes-grid { grid-template-columns: 1fr; }
   .cards-grid { grid-template-columns: 1fr; }
 
+  /* Option 1: 2-Row Item Layout on Mobile (Spacious Name on Row 1, Price on Row 2) */
+  .item-inputs {
+    display: grid;
+    grid-template-columns: 1fr 38px;
+    grid-template-areas:
+      "name del"
+      "price price";
+    gap: 0.6rem;
+    align-items: center;
+  }
+  .item-name-input {
+    grid-area: name;
+  }
+  .btn-del-item {
+    grid-area: del;
+    height: 38px;
+    width: 38px;
+  }
+  .item-inputs .price-box {
+    grid-area: price;
+    width: 100%;
+  }
+
+  /* 2-column people grid on mobile */
+  .people-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.55rem;
+  }
+  .person-tag {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.4rem 0.6rem;
+    width: 100%;
+  }
+  .person-name-input {
+    width: 100%;
+    min-width: 0;
+    flex: 1;
+    font-size: 16px !important;
+  }
+  .btn-add-person {
+    grid-column: 1 / -1;
+    justify-content: center;
+    padding: 0.65rem 1rem;
+    font-size: 0.9rem;
+  }
+
   /* 16px font prevents iOS Safari from auto-zooming into inputs */
-  .input-field, .person-name-input {
+  .input-field {
     font-size: 16px !important;
   }
 
@@ -545,11 +1173,18 @@ body {
     height: 42px;
     width: 40px;
   }
-  .btn-add-item, .btn-add-person {
+  .btn-add-item {
     padding: 0.65rem 1rem;
     font-size: 0.9rem;
   }
+  .btn-floating-summary {
+    bottom: 1rem;
+    right: 1rem;
+    padding: 0.48rem 0.8rem;
+    font-size: 0.78rem;
+  }
 }
+
 </style>
 </head>
 <body>
@@ -559,6 +1194,10 @@ body {
   <!-- Header -->
   <header class="app-header">
     <h1 class="brand-title">SplitBill</h1>
+    <button class="btn-reset" id="btn-reset" title="Start a fresh bill">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+      New Bill
+    </button>
   </header>
 
   <!-- Section 1: People -->
@@ -572,9 +1211,10 @@ body {
   </section>
 
   <!-- Section 2: Items -->
-  <section class="section">
+  <section class="section" id="items-section">
     <div class="section-header">
       <h2 class="section-title">Items</h2>
+      <div id="items-orphan-container"></div>
     </div>
     
     <div class="items-table" id="items-container">
@@ -635,10 +1275,13 @@ body {
   </section>
 
   <!-- Section 4: Summary — cards only, no view switcher -->
-  <section class="summary-section">
+  <section class="summary-section" id="summary-section">
     <div class="summary-top">
       <h2 class="summary-title">Summary</h2>
     </div>
+
+    <!-- Subtle Unassigned Warning in Summary -->
+    <div id="summary-warning-container"></div>
 
     <!-- Totals Bar -->
     <div class="totals-bar">
@@ -662,6 +1305,21 @@ body {
 
     <!-- Output: cards only -->
     <div id="results-display"></div>
+
+    <!-- Settlement Card -->
+    <div class="settlement-card" id="settlement-card">
+      <div class="settlement-header">
+        <h3 class="settlement-title">Settlement</h3>
+        <span class="settlement-badge" id="settlement-status-badge">Unpaid</span>
+      </div>
+      <div id="settlement-content"></div>
+    </div>
+
+    <!-- Copy Summary -->
+    <button class="btn-whatsapp" id="btn-copy-summary">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+      Copy Summary
+    </button>
   </section>
 
   <!-- Footer -->
@@ -672,25 +1330,38 @@ body {
 
 </div>
 
+<!-- Floating Jump to Summary Button -->
+<button class="btn-floating-summary" id="btn-jump-summary" title="Jump to Summary">
+  <span class="jump-label">Summary</span>
+  <span class="jump-dot"></span>
+  <span class="jump-total" id="jump-summary-total">৳ 0.00</span>
+  <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+</button>
+<div class="modal-backdrop" id="reset-modal" style="display: none;">
+  <div class="modal-dialog">
+    <div class="modal-header">
+      <div class="modal-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+      </div>
+      <h3 class="modal-title">Reset Current Bill?</h3>
+    </div>
+    <p class="modal-body">This will permanently clear all items, prices, and payment entries recorded for this bill. All inputs will be erased and restored to a clean session.</p>
+    <div class="modal-actions">
+      <button class="btn-modal btn-modal-cancel" id="btn-modal-cancel">Cancel</button>
+      <button class="btn-modal btn-modal-confirm" id="btn-modal-confirm">Reset Bill</button>
+    </div>
+  </div>
+</div>
+
+<!-- Copy Toast Notification -->
+<div id="copy-toast" class="copy-toast">
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+  <span class="toast-text">Copied to clipboard</span>
+</div>
+
 <script>
 (function() {
-  var state = {
-    people: [
-      { id: 'p1', name: 'Person 1' },
-      { id: 'p2', name: 'Person 2' },
-      { id: 'p3', name: 'Person 3' }
-    ],
-    items: [
-      { id: 'it1', name: 'Dumpling', price: 320, splitWith: ['p1', 'p2', 'p3'] },
-      { id: 'it2', name: 'Fried Rice', price: 450, splitWith: ['p1', 'p2', 'p3'] }
-    ],
-    tax: {
-      vat: { mode: 'flat', val: 0 },
-      sd:  { mode: 'flat', val: 0 }
-    }
-  };
-
-  var nextPersonIndex = 4;
+  var STORAGE_KEY = 'splitbill_state_v2';
 
   function uid() {
     return 'id_' + Math.random().toString(36).substring(2, 9);
@@ -700,6 +1371,52 @@ body {
     if (isNaN(num) || num === null || num === undefined) return '0.00';
     return Number(num).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   }
+
+  function getDefaultState() {
+    return {
+      people: [
+        { id: 'p1', name: 'Person 1', paid: 0 },
+        { id: 'p2', name: 'Person 2', paid: 0 },
+        { id: 'p3', name: 'Person 3', paid: 0 }
+      ],
+      items: [
+        { id: 'it1', name: '', price: 0, splitWith: [] },
+        { id: 'it2', name: '', price: 0, splitWith: [] }
+      ],
+      tax: {
+        vat: { mode: 'flat', val: 0 },
+        sd:  { mode: 'flat', val: 0 }
+      }
+    };
+  }
+
+  function loadState() {
+    try {
+      var saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        var parsed = JSON.parse(saved);
+        if (parsed && Array.isArray(parsed.people) && parsed.people.length >= 2 && Array.isArray(parsed.items) && parsed.tax) {
+          parsed.people.forEach(function(p) {
+            p.paid = parseFloat(p.paid) || 0;
+          });
+          return parsed;
+        }
+      }
+    } catch (e) {
+      console.warn('Could not load saved state:', e);
+    }
+    return getDefaultState();
+  }
+
+  function saveState() {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {
+      console.warn('Could not save state:', e);
+    }
+  }
+
+  var state = loadState();
 
   /* ── PEOPLE ── */
   function renderPeople() {
@@ -719,6 +1436,7 @@ body {
         person.name = this.value || ('Person ' + (idx + 1));
         renderItems();
         recalculate();
+        saveState();
       });
 
       var del = document.createElement('button');
@@ -745,11 +1463,12 @@ body {
 
   function addPerson() {
     var newId = uid();
-    var defaultName = 'Person ' + (nextPersonIndex++);
-    state.people.push({ id: newId, name: defaultName });
+    var defaultName = 'Person ' + (state.people.length + 1);
+    state.people.push({ id: newId, name: defaultName, paid: 0 });
     renderPeople();
     renderItems();
     recalculate();
+    saveState();
   }
 
   function removePerson(personId) {
@@ -761,28 +1480,68 @@ body {
     renderPeople();
     renderItems();
     recalculate();
+    saveState();
   }
 
   /* ── ITEMS ── */
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function scrollToItem(itemId) {
+    var el = document.getElementById('item-row-' + itemId);
+    if (!el) return;
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    el.classList.add('highlight-pulse');
+    setTimeout(function() {
+      el.classList.remove('highlight-pulse');
+    }, 2000);
+  }
+
+  function updateItemWarning(row, item) {
+    var isUnassigned = (parseFloat(item.price) || 0) > 0 && item.splitWith.length === 0;
+    row.classList.toggle('unassigned', isUnassigned);
+
+    var existingTag = row.querySelector('.unassigned-tag');
+    var sharing = row.querySelector('.item-sharing');
+    if (isUnassigned && !existingTag && sharing) {
+      var tag = document.createElement('span');
+      tag.className = 'unassigned-tag';
+      tag.innerHTML = '<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="7"/><line x1="8" y1="4.5" x2="8" y2="8.5"/><circle cx="8" cy="11.5" r="0.6" fill="currentColor"/></svg> Unassigned';
+      sharing.appendChild(tag);
+    } else if (!isUnassigned && existingTag) {
+      existingTag.remove();
+    }
+  }
+
   function renderItems() {
     var container = document.getElementById('items-container');
     container.innerHTML = '';
 
     state.items.forEach(function(item, itemIdx) {
+      var isUnassigned = (parseFloat(item.price) || 0) > 0 && item.splitWith.length === 0;
       var row = document.createElement('div');
-      row.className = 'item-row';
+      row.className = 'item-row' + (isUnassigned ? ' unassigned' : '');
+      row.id = 'item-row-' + item.id;
+      row.setAttribute('data-item-id', item.id);
 
       var inputs = document.createElement('div');
       inputs.className = 'item-inputs';
 
       var nameInput = document.createElement('input');
-      nameInput.className = 'input-field';
+      nameInput.className = 'input-field item-name-input';
       nameInput.type = 'text';
       nameInput.placeholder = 'Item name';
-      nameInput.value = item.name;
+      nameInput.value = item.name || '';
       nameInput.addEventListener('input', function() {
         item.name = this.value;
         recalculate();
+        saveState();
       });
 
       var priceBox = document.createElement('div');
@@ -797,10 +1556,12 @@ body {
       priceInput.min = '0';
       priceInput.placeholder = '0';
       priceInput.setAttribute('inputmode', 'decimal');
-      priceInput.value = item.price || '';
+      priceInput.value = item.price > 0 ? item.price : '';
       priceInput.addEventListener('input', function() {
         item.price = parseFloat(this.value) || 0;
+        updateItemWarning(row, item);
         recalculate();
+        saveState();
       });
       priceBox.appendChild(sym);
       priceBox.appendChild(priceInput);
@@ -813,6 +1574,7 @@ body {
         state.items.splice(itemIdx, 1);
         renderItems();
         recalculate();
+        saveState();
       });
 
       inputs.appendChild(nameInput);
@@ -834,6 +1596,7 @@ body {
         }
         renderItems();
         recalculate();
+        saveState();
       });
       sharing.appendChild(allPill);
 
@@ -851,9 +1614,17 @@ body {
           }
           renderItems();
           recalculate();
+          saveState();
         });
         sharing.appendChild(pBtn);
       });
+
+      if (isUnassigned) {
+        var tag = document.createElement('span');
+        tag.className = 'unassigned-tag';
+        tag.innerHTML = '<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="8" cy="8" r="7"/><line x1="8" y1="4.5" x2="8" y2="8.5"/><circle cx="8" cy="11.5" r="0.6" fill="currentColor"/></svg> Unassigned';
+        sharing.appendChild(tag);
+      }
 
       row.appendChild(inputs);
       row.appendChild(sharing);
@@ -870,6 +1641,7 @@ body {
     });
     renderItems();
     recalculate();
+    saveState();
   }
 
   /* ── TAXES ── */
@@ -895,22 +1667,69 @@ body {
       preview.style.display = 'flex';
     }
     recalculate();
+    saveState();
   };
 
   document.getElementById('vat-input').addEventListener('input', function() {
     state.tax.vat.val = parseFloat(this.value) || 0;
     recalculate();
+    saveState();
   });
 
   document.getElementById('sd-input').addEventListener('input', function() {
     state.tax.sd.val = parseFloat(this.value) || 0;
     recalculate();
+    saveState();
   });
+
+  function syncTaxInputs() {
+    var vatIn = document.getElementById('vat-input');
+    var sdIn  = document.getElementById('sd-input');
+    vatIn.value = state.tax.vat.val > 0 ? state.tax.vat.val : '';
+    sdIn.value  = state.tax.sd.val > 0 ? state.tax.sd.val : '';
+
+    var vatFlat = document.getElementById('vat-mode-flat');
+    var vatPct  = document.getElementById('vat-mode-pct');
+    var vatSym  = document.getElementById('vat-currency-symbol');
+    var vatPrev = document.getElementById('vat-preview');
+    if (state.tax.vat.mode === 'pct') {
+      vatPct.classList.add('active');
+      vatFlat.classList.remove('active');
+      vatSym.textContent = '%';
+      vatIn.placeholder = 'e.g. 15';
+      vatPrev.style.display = 'flex';
+    } else {
+      vatFlat.classList.add('active');
+      vatPct.classList.remove('active');
+      vatSym.textContent = '৳';
+      vatIn.placeholder = '0';
+      vatPrev.style.display = 'none';
+    }
+
+    var sdFlat = document.getElementById('sd-mode-flat');
+    var sdPct  = document.getElementById('sd-mode-pct');
+    var sdSym  = document.getElementById('sd-currency-symbol');
+    var sdPrev = document.getElementById('sd-preview');
+    if (state.tax.sd.mode === 'pct') {
+      sdPct.classList.add('active');
+      sdFlat.classList.remove('active');
+      sdSym.textContent = '%';
+      sdIn.placeholder = 'e.g. 15';
+      sdPrev.style.display = 'flex';
+    } else {
+      sdFlat.classList.add('active');
+      sdPct.classList.remove('active');
+      sdSym.textContent = '৳';
+      sdIn.placeholder = '0';
+      sdPrev.style.display = 'none';
+    }
+  }
 
   /* ── ARITHMETIC ── */
   function recalculate() {
     var foodSubtotal = 0;
     var personBreakdown = {};
+    var unassignedItems = [];
 
     state.people.forEach(function(p) {
       personBreakdown[p.id] = {
@@ -925,6 +1744,10 @@ body {
     state.items.forEach(function(item) {
       var itemPrice = parseFloat(item.price) || 0;
       foodSubtotal += itemPrice;
+
+      if (itemPrice > 0 && item.splitWith.length === 0) {
+        unassignedItems.push(item);
+      }
 
       if (item.splitWith.length > 0 && itemPrice > 0) {
         var perPerson = itemPrice / item.splitWith.length;
@@ -965,7 +1788,11 @@ body {
     document.getElementById('sum-sd').textContent       = '৳ ' + fmt(totalSd);
     document.getElementById('sum-grand').textContent    = '৳ ' + fmt(grandTotal);
 
-    // Only update preview text when preview is visible (Rate % mode)
+    var jumpTotalEl = document.getElementById('jump-summary-total');
+    if (jumpTotalEl) {
+      jumpTotalEl.textContent = '৳ ' + fmt(grandTotal);
+    }
+
     if (state.tax.vat.mode === 'pct') {
       document.getElementById('vat-computed-text').textContent = '৳ ' + fmt(totalVat);
     }
@@ -973,48 +1800,542 @@ body {
       document.getElementById('sd-computed-text').textContent = '৳ ' + fmt(totalSd);
     }
 
-    renderResults(personBreakdown);
+    // Items Section Orphan Badge
+    var itemsOrphanContainer = document.getElementById('items-orphan-container');
+    if (itemsOrphanContainer) {
+      if (unassignedItems.length > 0) {
+        var count = unassignedItems.length;
+        itemsOrphanContainer.innerHTML = '<button type="button" class="orphan-badge-items" id="btn-orphan-badge-jump" title="Scroll to unassigned item">' +
+          '<svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="7"/><line x1="8" y1="4.5" x2="8" y2="8.5"/><circle cx="8" cy="11.5" r="0.6" fill="currentColor"/></svg>' +
+          '<span><strong class="badge-count">' + count + '</strong> unassigned</span>' +
+          '<svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M7 17l9.2-9.2M17 17V8H8"/></svg>' +
+        '</button>';
+        var badgeBtn = document.getElementById('btn-orphan-badge-jump');
+        if (badgeBtn) {
+          badgeBtn.addEventListener('click', function() {
+            scrollToItem(unassignedItems[0].id);
+          });
+        }
+      } else {
+        itemsOrphanContainer.innerHTML = '';
+      }
+    }
+
+    // Subtle Warning in Summary with Direct Auto-Scroll Actions
+    var warnContainer = document.getElementById('summary-warning-container');
+    if (warnContainer) {
+      if (unassignedItems.length > 0) {
+        var count = unassignedItems.length;
+        var headerText = count === 1
+          ? '1 item remains unassigned and excluded from totals:'
+          : count + ' items remain unassigned and excluded from totals:';
+
+        var html = '<div class="summary-warning-bar">' +
+          '<div class="summary-warning-header">' +
+            '<svg class="warning-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="7"/><line x1="8" y1="4.5" x2="8" y2="8.5"/><circle cx="8" cy="11.5" r="0.6" fill="currentColor"/></svg>' +
+            '<span><strong class="warning-strong">Notice</strong> &mdash; ' + headerText + '</span>' +
+          '</div>' +
+          '<div class="summary-warning-items">';
+
+        unassignedItems.forEach(function(it) {
+          var label = (it.name && it.name.trim().length > 0) ? it.name : 'Unnamed Item';
+          html += '<button type="button" class="btn-orphan-jump" data-target-id="' + it.id + '" title="View ' + escapeHtml(label) + '">' +
+                    '<span class="orphan-name">' + escapeHtml(label) + '</span>' +
+                    '<span class="orphan-price">৳ ' + fmt(it.price) + '</span>' +
+                    '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 15l-6-6-6 6"/></svg>' +
+                  '</button>';
+        });
+
+        html += '</div></div>';
+        warnContainer.innerHTML = html;
+
+        warnContainer.querySelectorAll('.btn-orphan-jump').forEach(function(btn) {
+          btn.addEventListener('click', function() {
+            var targetId = this.getAttribute('data-target-id');
+            scrollToItem(targetId);
+          });
+        });
+      } else {
+        warnContainer.innerHTML = '';
+      }
+    }
+
+    renderResults(personBreakdown, grandTotal, foodSubtotal, totalVat, totalSd);
   }
 
-  /* ── RESULTS: Cards only ── */
-  function renderResults(breakdown) {
-    var display = document.getElementById('results-display');
-    display.innerHTML = '';
+  /* ── RESULTS & SETTLEMENT ── */
+  var toastTimeout = null;
 
-    var grid = document.createElement('div');
-    grid.className = 'cards-grid';
+  function showToast(msg) {
+    var toast = document.getElementById('copy-toast');
+    if (!toast) return;
+    toast.querySelector('.toast-text').textContent = msg || 'Copied to clipboard';
+    toast.classList.add('show');
+    clearTimeout(toastTimeout);
+    toastTimeout = setTimeout(function() {
+      toast.classList.remove('show');
+    }, 2200);
+  }
+
+  function copyToClipboard(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text);
+    } else {
+      var textArea = document.createElement('textarea');
+      textArea.value = text;
+      textArea.style.position = 'fixed';
+      textArea.style.left = '-999999px';
+      textArea.style.top = '-999999px';
+      document.body.appendChild(textArea);
+      textArea.focus();
+      textArea.select();
+      return new Promise(function(resolve, reject) {
+        document.execCommand('copy') ? resolve() : reject(new Error('copy failed'));
+        textArea.remove();
+      });
+    }
+  }
+
+  function computeTransfers(debtors, creditors) {
+    var dList = debtors.map(function(d) { return { name: d.name, amount: d.amount }; });
+    var cList = creditors.map(function(c) { return { name: c.name, amount: c.amount }; });
+    var transfers = [];
+
+    var i = 0;
+    var j = 0;
+    while (i < dList.length && j < cList.length) {
+      var d = dList[i];
+      var c = cList[j];
+      if (d.amount < 0.01) { i++; continue; }
+      if (c.amount < 0.01) { j++; continue; }
+
+      var payment = Math.min(d.amount, c.amount);
+      transfers.push({
+        from: d.name,
+        to: c.name,
+        amount: payment
+      });
+
+      d.amount -= payment;
+      c.amount -= payment;
+
+      if (d.amount < 0.01) i++;
+      if (c.amount < 0.01) j++;
+    }
+    return transfers;
+  }
+
+  function generateWhatsAppSummary(breakdown, grandTotal, foodSubtotal, totalVat, totalSd, transfers, restaurantChange, remainingBill) {
+    var lines = [];
+    lines.push('🧾 SplitBill Summary');
+    
+    var meta = [];
+    if (foodSubtotal > 0 && (totalVat > 0 || totalSd > 0)) {
+      meta.push('Subtotal: ৳ ' + fmt(foodSubtotal));
+      if (totalVat > 0) meta.push('VAT: ৳ ' + fmt(totalVat));
+      if (totalSd > 0) meta.push('SD: ৳ ' + fmt(totalSd));
+    }
+    if (meta.length > 0) {
+      lines.push('Total: ৳ ' + fmt(grandTotal) + ' (' + meta.join(', ') + ')');
+    } else {
+      lines.push('Total: ৳ ' + fmt(grandTotal));
+    }
+    lines.push('');
 
     state.people.forEach(function(p) {
       var pb = breakdown[p.id];
-      var card = document.createElement('div');
-      card.className = 'res-card';
-
-      var top = document.createElement('div');
-      top.className = 'res-card-top';
-      top.innerHTML = '<span class="res-card-name" title="' + pb.name + '">' + pb.name + '</span><span class="res-card-total">৳ ' + fmt(pb.total) + '</span>';
-
-      var details = document.createElement('div');
-      details.className = 'res-card-breakdown';
-      details.innerHTML = 
-        '<div class="breakdown-row"><span>Food Share:</span><span>৳ ' + fmt(pb.foodShare) + '</span></div>' +
-        '<div class="breakdown-row"><span>VAT:</span><span>৳ ' + fmt(pb.vatShare) + '</span></div>' +
-        '<div class="breakdown-row"><span>SD:</span><span>৳ ' + fmt(pb.sdShare) + '</span></div>';
-
-      card.appendChild(top);
-      card.appendChild(details);
-      grid.appendChild(card);
+      lines.push('• ' + pb.name + ': ৳ ' + fmt(pb.total));
     });
 
-    display.appendChild(grid);
+    if (restaurantChange > 0.01) {
+      lines.push('');
+      lines.push('Restaurant Change: ৳ ' + fmt(restaurantChange));
+    }
+
+    if (transfers && transfers.length > 0) {
+      var restaurantPayoutsCopy = transfers.filter(function(t) { return t.isRestaurantPayer; });
+      var peerTransfersCopy     = transfers.filter(function(t) { return !t.isRestaurantPayer; });
+
+      if (restaurantPayoutsCopy.length > 0) {
+        restaurantPayoutsCopy.forEach(function(t) {
+          lines.push('• ' + t.to + ' collects ৳ ' + fmt(t.amount) + ' from the restaurant');
+        });
+      }
+
+      if (peerTransfersCopy.length > 0) {
+        lines.push('');
+        lines.push('Settlement Transfers:');
+        peerTransfersCopy.forEach(function(t) {
+          lines.push('• ' + t.from + ' pays ' + t.to + ': ৳ ' + fmt(t.amount));
+        });
+      }
+    } else if (remainingBill > 0.01) {
+      lines.push('');
+      lines.push('Outstanding Balance: ৳ ' + fmt(remainingBill));
+    }
+
+    lines.push('');
+    lines.push('Split via ahnafpatwary.github.io/splitbill');
+    return lines.join('\n');
+  }
+
+  function renderSettlement(breakdown, grandTotal, foodSubtotal, totalVat, totalSd) {
+    var badge = document.getElementById('settlement-status-badge');
+    var content = document.getElementById('settlement-content');
+    if (!content) return;
+
+    var totalPaid = 0;
+    state.people.forEach(function(p) {
+      totalPaid += (parseFloat(p.paid) || 0);
+    });
+
+    var diff = totalPaid - grandTotal;
+    var hasPayments = totalPaid > 0;
+    var restaurantChange = diff > 0.01 ? diff : 0;
+    var remainingBill = diff < -0.01 ? -diff : 0;
+
+    // ── UNIFIED MINIMUM-TRANSACTION ALGORITHM ──────────────────────────────
+    // 1. Compute net for each person: net = paid - owed
+    //    positive net  → person is a creditor (gets money back)
+    //    negative net  → person is a debtor (owes money to peers)
+    // 2. If totalPaid > grandTotal the restaurant owes restaurantChange back.
+    //    Model the restaurant as a special DEBTOR of that amount so the greedy
+    //    algorithm routes change through the fewest links possible.
+    // 3. Run greedy pairing: largest debtor → largest creditor each round.
+    // ───────────────────────────────────────────────────────────────────────
+
+    var nodes = [];   // { name, net, isRestaurant? }
+
+    state.people.forEach(function(p) {
+      var pb = breakdown[p.id];
+      var paid = parseFloat(p.paid) || 0;
+      var net = paid - pb.total;   // positive = creditor, negative = debtor
+      nodes.push({ name: pb.name, net: net });
+    });
+
+    // Restaurant owes the group restaurantChange → model as a debtor
+    if (restaurantChange > 0.01) {
+      nodes.push({ name: '__restaurant__', net: -restaurantChange, isRestaurant: true });
+    }
+
+    var creditors = nodes.filter(function(n) { return n.net >  0.01; })
+                         .sort(function(a,b) { return b.net - a.net; });
+    var debtors   = nodes.filter(function(n) { return n.net < -0.01; })
+                         .map(function(n)    { return { name: n.name, net: -n.net, isRestaurant: !!n.isRestaurant }; })
+                         .sort(function(a,b) { return b.net - a.net; });
+
+    var transfers = [];
+
+    // Greedy pairing loop
+    var ci = 0, di = 0;
+    while (ci < creditors.length && di < debtors.length) {
+      var cred = creditors[ci];
+      var debt = debtors[di];
+      if (cred.net < 0.01) { ci++; continue; }
+      if (debt.net < 0.01) { di++; continue; }
+
+      var payment = Math.min(cred.net, debt.net);
+      transfers.push({
+        from: debt.name,
+        to: cred.name,
+        amount: payment,
+        isRestaurantPayer: debt.isRestaurant   // true when restaurant is paying out change
+      });
+
+      cred.net -= payment;
+      debt.net -= payment;
+
+      if (cred.net < 0.01) ci++;
+      if (debt.net < 0.01) di++;
+    }
+
+    if (badge) {
+      if (!hasPayments) {
+        badge.className = 'settlement-badge';
+        badge.textContent = 'Pending Settlement';
+      } else if (Math.abs(diff) < 0.01) {
+        badge.className = 'settlement-badge paid-full';
+        badge.textContent = 'Settled';
+      } else if (diff > 0.01) {
+        badge.className = 'settlement-badge paid-full';
+        badge.textContent = 'Surplus';
+      } else {
+        badge.className = 'settlement-badge paid-partial';
+        badge.textContent = 'Balance Due: ৳ ' + fmt(remainingBill);
+      }
+    }
+
+    var html = '';
+    if (hasPayments) {
+      // Split transfers into restaurant payouts vs peer transfers
+      var restaurantPayouts = transfers.filter(function(t) { return t.isRestaurantPayer; });
+      var peerTransfers     = transfers.filter(function(t) { return !t.isRestaurantPayer; });
+
+      html += '<div class="settlement-meta-grid">';
+      html +=   '<div class="settlement-meta-item"><span class="lbl">Total Paid</span><span class="val">৳ ' + fmt(totalPaid) + '</span></div>';
+      if (restaurantChange > 0.01) {
+        html += '<div class="settlement-meta-item"><span class="lbl">Restaurant Change</span><span class="val accent-green">৳ ' + fmt(restaurantChange) + '</span></div>';
+      } else if (remainingBill > 0.01) {
+        html += '<div class="settlement-meta-item"><span class="lbl">Balance Due</span><span class="val accent-warn">৳ ' + fmt(remainingBill) + '</span></div>';
+      }
+      html += '</div>';
+
+      // Restaurant Change card — who collects what from the restaurant
+      if (restaurantChange > 0.01) {
+        html += '<div class="settlement-change-card">';
+        html +=   '<div class="settlement-change-header">';
+        html +=     '<span>Restaurant Change</span>';
+        html +=     '<strong>৳ ' + fmt(restaurantChange) + '</strong>';
+        html +=   '</div>';
+        html +=   '<div class="settlement-change-list">';
+        if (restaurantPayouts.length > 0) {
+          restaurantPayouts.forEach(function(t) {
+            html += '<div>&bull; <strong>' + t.to + '</strong> collects <strong>৳ ' + fmt(t.amount) + '</strong> from the restaurant</div>';
+          });
+        } else {
+          // Change fully absorbed into peer transfers — show as a note
+          html += '<div>Change absorbed into peer settlements below</div>';
+        }
+        html +=   '</div>';
+        html += '</div>';
+      }
+
+      // Peer transfers
+      if (peerTransfers.length > 0) {
+        html += '<div class="settlement-transfers-title">Settlement Transfers</div>';
+        html += '<div class="settlement-transfers">';
+        peerTransfers.forEach(function(t) {
+          html += '<div class="settlement-transfer-item">' +
+                    '<span class="transfer-direction"><strong>' + t.from + '</strong> pays <strong>' + t.to + '</strong></span>' +
+                    '<span class="transfer-amount">৳ ' + fmt(t.amount) + '</span>' +
+                  '</div>';
+        });
+        html += '</div>';
+      } else if (transfers.length === 0 && Math.abs(diff) < 0.01 && grandTotal > 0) {
+        html += '<div class="settlement-empty-tip">All shares are settled in full. No transfers required.</div>';
+      } else if (transfers.length === 0 && restaurantChange < 0.01) {
+        // No transfers at all, not fully settled
+      }
+    } else {
+      html += '<div class="settlement-empty-tip">Enter amounts paid above to compute net balances and transfers, or copy the bill summary directly.</div>';
+    }
+
+    content.innerHTML = html;
+
+    var copyBtn = document.getElementById('btn-copy-summary');
+    if (copyBtn) {
+      copyBtn.onclick = function() {
+        var summaryText = generateWhatsAppSummary(breakdown, grandTotal, foodSubtotal, totalVat, totalSd, transfers, restaurantChange, remainingBill);
+        copyToClipboard(summaryText).then(function() {
+          showToast('Summary copied to clipboard!');
+        }).catch(function() {
+          showToast('Summary copied to clipboard!');
+        });
+      };
+    }
+  }
+
+  function renderResults(breakdown, grandTotal, foodSubtotal, totalVat, totalSd) {
+    var display = document.getElementById('results-display');
+    var grid = display.querySelector('.cards-grid');
+    var existingCards = grid ? grid.querySelectorAll('.res-card') : [];
+    var needsRebuild = (!grid || existingCards.length !== state.people.length);
+
+    if (!needsRebuild) {
+      for (var i = 0; i < state.people.length; i++) {
+        if (existingCards[i].getAttribute('data-person-id') !== state.people[i].id) {
+          needsRebuild = true;
+          break;
+        }
+      }
+    }
+
+    if (needsRebuild) {
+      display.innerHTML = '';
+      grid = document.createElement('div');
+      grid.className = 'cards-grid';
+
+      state.people.forEach(function(p) {
+        var pb = breakdown[p.id];
+        var card = document.createElement('div');
+        card.className = 'res-card';
+        card.setAttribute('data-person-id', p.id);
+
+        var top = document.createElement('div');
+        top.className = 'res-card-top';
+        top.innerHTML = '<span class="res-card-name" title="' + pb.name + '">' + pb.name + '</span><span class="res-card-total">৳ ' + fmt(pb.total) + '</span>';
+
+        var details = document.createElement('div');
+        details.className = 'res-card-breakdown';
+        details.innerHTML = 
+          '<div class="breakdown-row"><span>Food:</span><span class="val-food">৳ ' + fmt(pb.foodShare) + '</span></div>' +
+          '<div class="breakdown-row"><span>VAT:</span><span class="val-vat">৳ ' + fmt(pb.vatShare) + '</span></div>' +
+          '<div class="breakdown-row"><span>SD:</span><span class="val-sd">৳ ' + fmt(pb.sdShare) + '</span></div>';
+
+        var paidRow = document.createElement('div');
+        paidRow.className = 'res-card-paid-row';
+        paidRow.innerHTML = 
+          '<label class="paid-label">Paid:</label>' +
+          '<div class="price-box price-box-sm">' +
+            '<span class="currency-symbol">৳</span>' +
+            '<input type="number" step="any" min="0" inputmode="decimal" class="input-field paid-input" placeholder="0" value="' + (p.paid > 0 ? p.paid : '') + '">' +
+          '</div>';
+
+        var netRow = document.createElement('div');
+        netRow.className = 'res-card-net';
+
+        var paidInput = paidRow.querySelector('.paid-input');
+        paidInput.addEventListener('input', function() {
+          p.paid = parseFloat(this.value) || 0;
+          recalculate();
+          saveState();
+        });
+
+        card.appendChild(top);
+        card.appendChild(details);
+        card.appendChild(paidRow);
+        card.appendChild(netRow);
+        grid.appendChild(card);
+      });
+
+      display.appendChild(grid);
+    } else {
+      state.people.forEach(function(p, idx) {
+        var pb = breakdown[p.id];
+        var card = existingCards[idx];
+
+        card.querySelector('.res-card-name').textContent = pb.name;
+        card.querySelector('.res-card-name').title = pb.name;
+        card.querySelector('.res-card-total').textContent = '৳ ' + fmt(pb.total);
+        card.querySelector('.val-food').textContent = '৳ ' + fmt(pb.foodShare);
+        card.querySelector('.val-vat').textContent = '৳ ' + fmt(pb.vatShare);
+        card.querySelector('.val-sd').textContent = '৳ ' + fmt(pb.sdShare);
+
+        var paidInput = card.querySelector('.paid-input');
+        if (document.activeElement !== paidInput) {
+          paidInput.value = p.paid > 0 ? p.paid : '';
+        }
+      });
+    }
+
+    state.people.forEach(function(p, idx) {
+      var pb = breakdown[p.id];
+      var card = grid.children[idx];
+      var netEl = card.querySelector('.res-card-net');
+      var net = (p.paid || 0) - pb.total;
+
+      if (!p.paid || p.paid === 0) {
+        if (pb.total > 0.005) {
+          netEl.innerHTML = '<span class="net-status owes">Owes ৳ ' + fmt(pb.total) + '</span>';
+        } else {
+          netEl.innerHTML = '';
+        }
+      } else if (Math.abs(net) < 0.01) {
+        netEl.innerHTML = '<span class="net-status settled">✓ Settled</span>';
+      } else if (net > 0) {
+        netEl.innerHTML = '<span class="net-status get-back">+৳ ' + fmt(net) + ' (Gets back)</span>';
+      } else {
+        netEl.innerHTML = '<span class="net-status owes">-৳ ' + fmt(Math.abs(net)) + ' (Owes)</span>';
+      }
+    });
+
+    renderSettlement(breakdown, grandTotal, foodSubtotal, totalVat, totalSd);
   }
 
   // Listeners
   document.getElementById('add-item-btn').addEventListener('click', addItem);
 
-  // Run
+  function openResetModal() {
+    var modal = document.getElementById('reset-modal');
+    modal.style.display = 'flex';
+    setTimeout(function() { modal.classList.add('open'); }, 10);
+  }
+
+  function closeResetModal() {
+    var modal = document.getElementById('reset-modal');
+    modal.classList.remove('open');
+    setTimeout(function() { modal.style.display = 'none'; }, 200);
+  }
+
+  var resetBtn = document.getElementById('btn-reset');
+  if (resetBtn) resetBtn.addEventListener('click', openResetModal);
+
+  var cancelBtn = document.getElementById('btn-modal-cancel');
+  if (cancelBtn) cancelBtn.addEventListener('click', closeResetModal);
+
+  var modalEl = document.getElementById('reset-modal');
+  if (modalEl) {
+    modalEl.addEventListener('click', function(e) {
+      if (e.target === this) closeResetModal();
+    });
+  }
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeResetModal();
+  });
+
+  var confirmBtn = document.getElementById('btn-modal-confirm');
+  if (confirmBtn) {
+    confirmBtn.addEventListener('click', function() {
+      closeResetModal();
+      state = getDefaultState();
+      saveState();
+      syncTaxInputs();
+      renderPeople();
+      renderItems();
+      recalculate();
+      showToast('Bill reset');
+    });
+  }
+
+  // Init
+  syncTaxInputs();
   renderPeople();
   renderItems();
   recalculate();
+
+  // Floating Jump to Summary Button Logic
+  var jumpBtn = document.getElementById('btn-jump-summary');
+  if (jumpBtn) {
+    jumpBtn.addEventListener('click', function() {
+      var summarySec = document.getElementById('summary-section');
+      if (summarySec) {
+        summarySec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  }
+
+  function updateJumpSummaryVisibility() {
+    var summarySec = document.getElementById('summary-section');
+    var btn = document.getElementById('btn-jump-summary');
+    if (!summarySec || !btn) return;
+
+    var rect = summarySec.getBoundingClientRect();
+    // When summary section is visible on screen, smoothly hide the floating jump button
+    var isAtSummary = rect.top <= (window.innerHeight * 0.72);
+
+    if (isAtSummary) {
+      btn.classList.add('hidden');
+    } else {
+      btn.classList.remove('hidden');
+    }
+  }
+
+  window.addEventListener('scroll', updateJumpSummaryVisibility, { passive: true });
+  window.addEventListener('resize', updateJumpSummaryVisibility, { passive: true });
+  updateJumpSummaryVisibility();
+
+  // Register Service Worker for offline capability
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function() {
+      navigator.serviceWorker.register('./sw.js').then(function(reg) {
+        reg.update();
+      }).catch(function(err) {
+        console.warn('SW registration failed:', err);
+      });
+    });
+  }
+
 
 })();
 </script>
