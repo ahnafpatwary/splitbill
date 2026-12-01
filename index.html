@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
@@ -496,7 +496,7 @@ body {
 /* ── Step 3: VAT & SD ── */
 .taxes-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
   gap: 1rem;
 }
 .tax-item {
@@ -591,7 +591,7 @@ body {
 /* Overview Bar */
 .totals-bar {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   gap: 0.75rem;
   background: var(--surface-raised);
   border: 1px solid var(--border);
@@ -860,10 +860,16 @@ body {
   line-height: 1.45;
 }
 
-/* ── WhatsApp Copy Button ── */
+/* ── Action Buttons in Summary ── */
+.summary-actions-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+  margin-top: 1rem;
+}
 .btn-whatsapp {
   width: 100%;
-  margin-top: 1rem;
+  margin-top: 0;
   padding: 0.85rem 1.25rem;
   background: var(--surface-raised);
   border: 1px solid var(--border);
@@ -886,6 +892,16 @@ body {
 }
 .btn-whatsapp:active {
   transform: scale(0.99);
+}
+.btn-receipt-img {
+  background: rgba(165, 180, 252, 0.06);
+  border-color: rgba(165, 180, 252, 0.35);
+  color: #e4e4e7;
+}
+.btn-receipt-img:hover {
+  background: rgba(165, 180, 252, 0.12);
+  border-color: var(--accent2);
+  color: #ffffff;
 }
 
 /* ── Toast Notification ── */
@@ -1068,6 +1084,45 @@ body {
   color: #ffffff;
   border-color: var(--border-hover);
 }
+.modal-dialog-receipt {
+  max-width: 480px;
+}
+.receipt-preview-container {
+  max-height: 62vh;
+  overflow-y: auto;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #09090b;
+  margin-bottom: 1.15rem;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 0.5rem;
+}
+.receipt-preview-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 4px;
+}
+.receipt-modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+}
+.btn-modal-primary {
+  background: var(--accent2-soft);
+  border: 1px solid var(--accent2-border);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.btn-modal-primary:hover {
+  background: rgba(165, 180, 252, 0.22);
+  border-color: var(--accent2);
+}
 .btn-modal-confirm {
   background: var(--accent);
   border: 1px solid var(--accent);
@@ -1095,8 +1150,10 @@ body {
   body { padding: 1.25rem 0.85rem 4rem; }
   .section { padding: 1.15rem 0.95rem; }
   .totals-bar { grid-template-columns: repeat(2, 1fr); gap: 0.85rem; }
+  .totals-bar .tot-box-grand { grid-column: span 2; }
   .taxes-grid { grid-template-columns: 1fr; }
   .cards-grid { grid-template-columns: 1fr; }
+  .summary-actions-grid { grid-template-columns: 1fr; gap: 0.75rem; }
 
   /* Option 1: 2-Row Item Layout on Mobile (Spacious Name on Row 1, Price on Row 2) */
   .item-inputs {
@@ -1189,6 +1246,7 @@ body {
 </head>
 <body>
 
+
 <div class="container">
   
   <!-- Header -->
@@ -1227,10 +1285,10 @@ body {
     </button>
   </section>
 
-  <!-- Section 3: Taxes -->
+  <!-- Section 3: Taxes & Charges -->
   <section class="section">
     <div class="section-header">
-      <h2 class="section-title">VAT &amp; SD</h2>
+      <h2 class="section-title">Taxes &amp; Charges</h2>
     </div>
     
     <div class="taxes-grid">
@@ -1271,6 +1329,25 @@ body {
           <strong id="sd-computed-text">৳ 0.00</strong>
         </div>
       </div>
+
+      <!-- Service Charge / Tip -->
+      <div class="tax-item">
+        <div class="tax-item-header">
+          <span class="tax-name">Service / Tip</span>
+          <div class="btn-toggle-group">
+            <button class="btn-toggle active" id="service-mode-flat" onclick="setTaxMode('service', 'flat')">Amount</button>
+            <button class="btn-toggle" id="service-mode-pct" onclick="setTaxMode('service', 'pct')">Rate (%)</button>
+          </div>
+        </div>
+        <div class="price-box">
+          <span class="currency-symbol" id="service-currency-symbol">৳</span>
+          <input type="number" step="any" min="0" inputmode="decimal" class="input-field" id="service-input" placeholder="0" value="0">
+        </div>
+        <div class="tax-preview" id="service-preview" style="display:none;">
+          <span>Total Service:</span>
+          <strong id="service-computed-text">৳ 0.00</strong>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -1298,6 +1375,10 @@ body {
         <span class="tot-val" id="sum-sd">৳ 0.00</span>
       </div>
       <div class="tot-box">
+        <span class="tot-label">Service</span>
+        <span class="tot-val" id="sum-service">৳ 0.00</span>
+      </div>
+      <div class="tot-box tot-box-grand">
         <span class="tot-label">Total</span>
         <span class="tot-val accent-val" id="sum-grand">৳ 0.00</span>
       </div>
@@ -1315,11 +1396,17 @@ body {
       <div id="settlement-content"></div>
     </div>
 
-    <!-- Copy Summary -->
-    <button class="btn-whatsapp" id="btn-copy-summary">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-      Copy Summary
-    </button>
+    <!-- Summary Action Buttons -->
+    <div class="summary-actions-grid">
+      <button class="btn-whatsapp" id="btn-copy-summary">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        Copy Summary
+      </button>
+      <button class="btn-whatsapp btn-receipt-img" id="btn-export-receipt">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+        Full Bill Receipt
+      </button>
+    </div>
   </section>
 
   <!-- Footer -->
@@ -1349,6 +1436,29 @@ body {
     <div class="modal-actions">
       <button class="btn-modal btn-modal-cancel" id="btn-modal-cancel">Cancel</button>
       <button class="btn-modal btn-modal-confirm" id="btn-modal-confirm">Reset Bill</button>
+    </div>
+  </div>
+</div>
+
+<!-- Receipt Preview Modal -->
+<div class="modal-backdrop" id="receipt-modal" style="display: none;">
+  <div class="modal-dialog modal-dialog-receipt">
+    <div class="modal-header">
+      <div class="modal-icon" style="background: var(--accent2-soft); border-color: var(--accent2-border);">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--accent2)" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+      </div>
+      <h3 class="modal-title">Full Bill Receipt</h3>
+    </div>
+    <div class="receipt-preview-container">
+      <img id="receipt-preview-img" class="receipt-preview-img" alt="SplitBill Full Receipt Preview" />
+    </div>
+    <div class="receipt-modal-actions">
+      <button class="btn-modal btn-modal-cancel" id="btn-receipt-close">Close</button>
+      <button class="btn-modal btn-modal-cancel" id="btn-receipt-share" style="display: none;">Share</button>
+      <button class="btn-modal btn-modal-primary" id="btn-receipt-download">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download PNG
+      </button>
     </div>
   </div>
 </div>
@@ -1385,7 +1495,8 @@ body {
       ],
       tax: {
         vat: { mode: 'flat', val: 0 },
-        sd:  { mode: 'flat', val: 0 }
+        sd:  { mode: 'flat', val: 0 },
+        service: { mode: 'flat', val: 0 }
       }
     };
   }
@@ -1399,6 +1510,9 @@ body {
           parsed.people.forEach(function(p) {
             p.paid = parseFloat(p.paid) || 0;
           });
+          if (!parsed.tax.service) {
+            parsed.tax.service = { mode: 'flat', val: 0 };
+          }
           return parsed;
         }
       }
@@ -1663,7 +1777,7 @@ body {
       pctBtn.classList.add('active');
       flatBtn.classList.remove('active');
       sym.textContent     = '%';
-      input.placeholder   = 'e.g. 15';
+      input.placeholder   = type === 'service' ? 'e.g. 10' : 'e.g. 15';
       preview.style.display = 'flex';
     }
     recalculate();
@@ -1682,47 +1796,36 @@ body {
     saveState();
   });
 
+  document.getElementById('service-input').addEventListener('input', function() {
+    state.tax.service.val = parseFloat(this.value) || 0;
+    recalculate();
+    saveState();
+  });
+
   function syncTaxInputs() {
-    var vatIn = document.getElementById('vat-input');
-    var sdIn  = document.getElementById('sd-input');
-    vatIn.value = state.tax.vat.val > 0 ? state.tax.vat.val : '';
-    sdIn.value  = state.tax.sd.val > 0 ? state.tax.sd.val : '';
+    ['vat', 'sd', 'service'].forEach(function(type) {
+      var cfg = state.tax[type] || { mode: 'flat', val: 0 };
+      var inp = document.getElementById(type + '-input');
+      var flatBtn = document.getElementById(type + '-mode-flat');
+      var pctBtn  = document.getElementById(type + '-mode-pct');
+      var sym     = document.getElementById(type + '-currency-symbol');
+      var prev    = document.getElementById(type + '-preview');
 
-    var vatFlat = document.getElementById('vat-mode-flat');
-    var vatPct  = document.getElementById('vat-mode-pct');
-    var vatSym  = document.getElementById('vat-currency-symbol');
-    var vatPrev = document.getElementById('vat-preview');
-    if (state.tax.vat.mode === 'pct') {
-      vatPct.classList.add('active');
-      vatFlat.classList.remove('active');
-      vatSym.textContent = '%';
-      vatIn.placeholder = 'e.g. 15';
-      vatPrev.style.display = 'flex';
-    } else {
-      vatFlat.classList.add('active');
-      vatPct.classList.remove('active');
-      vatSym.textContent = '৳';
-      vatIn.placeholder = '0';
-      vatPrev.style.display = 'none';
-    }
-
-    var sdFlat = document.getElementById('sd-mode-flat');
-    var sdPct  = document.getElementById('sd-mode-pct');
-    var sdSym  = document.getElementById('sd-currency-symbol');
-    var sdPrev = document.getElementById('sd-preview');
-    if (state.tax.sd.mode === 'pct') {
-      sdPct.classList.add('active');
-      sdFlat.classList.remove('active');
-      sdSym.textContent = '%';
-      sdIn.placeholder = 'e.g. 15';
-      sdPrev.style.display = 'flex';
-    } else {
-      sdFlat.classList.add('active');
-      sdPct.classList.remove('active');
-      sdSym.textContent = '৳';
-      sdIn.placeholder = '0';
-      sdPrev.style.display = 'none';
-    }
+      inp.value = cfg.val > 0 ? cfg.val : '';
+      if (cfg.mode === 'pct') {
+        pctBtn.classList.add('active');
+        flatBtn.classList.remove('active');
+        sym.textContent = '%';
+        inp.placeholder = type === 'service' ? 'e.g. 10' : 'e.g. 15';
+        prev.style.display = 'flex';
+      } else {
+        flatBtn.classList.add('active');
+        pctBtn.classList.remove('active');
+        sym.textContent = '৳';
+        inp.placeholder = '0';
+        prev.style.display = 'none';
+      }
+    });
   }
 
   /* ── ARITHMETIC ── */
@@ -1737,6 +1840,7 @@ body {
         foodShare: 0,
         vatShare: 0,
         sdShare: 0,
+        serviceShare: 0,
         total: 0
       };
     });
@@ -1759,33 +1863,34 @@ body {
       }
     });
 
-    var totalVat = 0;
-    if (state.tax.vat.mode === 'flat') {
-      totalVat = state.tax.vat.val;
-    } else {
-      totalVat = (foodSubtotal * state.tax.vat.val) / 100;
-    }
+    var totalVat = state.tax.vat.mode === 'flat'
+      ? state.tax.vat.val
+      : (foodSubtotal * state.tax.vat.val) / 100;
 
-    var totalSd = 0;
-    if (state.tax.sd.mode === 'flat') {
-      totalSd = state.tax.sd.val;
-    } else {
-      totalSd = (foodSubtotal * state.tax.sd.val) / 100;
-    }
+    var totalSd = state.tax.sd.mode === 'flat'
+      ? state.tax.sd.val
+      : (foodSubtotal * state.tax.sd.val) / 100;
 
-    var grandTotal = foodSubtotal + totalVat + totalSd;
+    var svcCfg = state.tax.service || { mode: 'flat', val: 0 };
+    var totalService = svcCfg.mode === 'flat'
+      ? svcCfg.val
+      : (foodSubtotal * svcCfg.val) / 100;
+
+    var grandTotal = foodSubtotal + totalVat + totalSd + totalService;
 
     state.people.forEach(function(p) {
       var pb = personBreakdown[p.id];
       var ratio = foodSubtotal > 0 ? (pb.foodShare / foodSubtotal) : (1 / state.people.length);
-      pb.vatShare = totalVat * ratio;
-      pb.sdShare  = totalSd * ratio;
-      pb.total    = pb.foodShare + pb.vatShare + pb.sdShare;
+      pb.vatShare     = totalVat * ratio;
+      pb.sdShare      = totalSd * ratio;
+      pb.serviceShare = totalService * ratio;
+      pb.total        = pb.foodShare + pb.vatShare + pb.sdShare + pb.serviceShare;
     });
 
     document.getElementById('sum-subtotal').textContent = '৳ ' + fmt(foodSubtotal);
     document.getElementById('sum-vat').textContent      = '৳ ' + fmt(totalVat);
     document.getElementById('sum-sd').textContent       = '৳ ' + fmt(totalSd);
+    document.getElementById('sum-service').textContent  = '৳ ' + fmt(totalService);
     document.getElementById('sum-grand').textContent    = '৳ ' + fmt(grandTotal);
 
     var jumpTotalEl = document.getElementById('jump-summary-total');
@@ -1798,6 +1903,9 @@ body {
     }
     if (state.tax.sd.mode === 'pct') {
       document.getElementById('sd-computed-text').textContent = '৳ ' + fmt(totalSd);
+    }
+    if (svcCfg.mode === 'pct') {
+      document.getElementById('service-computed-text').textContent = '৳ ' + fmt(totalService);
     }
 
     // Items Section Orphan Badge
@@ -1860,7 +1968,7 @@ body {
       }
     }
 
-    renderResults(personBreakdown, grandTotal, foodSubtotal, totalVat, totalSd);
+    renderResults(personBreakdown, grandTotal, foodSubtotal, totalVat, totalSd, totalService);
   }
 
   /* ── RESULTS & SETTLEMENT ── */
@@ -1925,15 +2033,16 @@ body {
     return transfers;
   }
 
-  function generateWhatsAppSummary(breakdown, grandTotal, foodSubtotal, totalVat, totalSd, transfers, restaurantChange, remainingBill) {
+  function generateWhatsAppSummary(breakdown, grandTotal, foodSubtotal, totalVat, totalSd, totalService, transfers, restaurantChange, remainingBill) {
     var lines = [];
     lines.push('🧾 SplitBill Summary');
     
     var meta = [];
-    if (foodSubtotal > 0 && (totalVat > 0 || totalSd > 0)) {
+    if (foodSubtotal > 0 && (totalVat > 0 || totalSd > 0 || totalService > 0)) {
       meta.push('Subtotal: ৳ ' + fmt(foodSubtotal));
       if (totalVat > 0) meta.push('VAT: ৳ ' + fmt(totalVat));
       if (totalSd > 0) meta.push('SD: ৳ ' + fmt(totalSd));
+      if (totalService > 0) meta.push('Service: ৳ ' + fmt(totalService));
     }
     if (meta.length > 0) {
       lines.push('Total: ৳ ' + fmt(grandTotal) + ' (' + meta.join(', ') + ')');
@@ -1979,7 +2088,7 @@ body {
     return lines.join('\n');
   }
 
-  function renderSettlement(breakdown, grandTotal, foodSubtotal, totalVat, totalSd) {
+  function renderSettlement(breakdown, grandTotal, foodSubtotal, totalVat, totalSd, totalService) {
     var badge = document.getElementById('settlement-status-badge');
     var content = document.getElementById('settlement-content');
     if (!content) return;
@@ -2125,7 +2234,7 @@ body {
     var copyBtn = document.getElementById('btn-copy-summary');
     if (copyBtn) {
       copyBtn.onclick = function() {
-        var summaryText = generateWhatsAppSummary(breakdown, grandTotal, foodSubtotal, totalVat, totalSd, transfers, restaurantChange, remainingBill);
+        var summaryText = generateWhatsAppSummary(breakdown, grandTotal, foodSubtotal, totalVat, totalSd, totalService, transfers, restaurantChange, remainingBill);
         copyToClipboard(summaryText).then(function() {
           showToast('Summary copied to clipboard!');
         }).catch(function() {
@@ -2133,9 +2242,448 @@ body {
         });
       };
     }
+
+    var exportReceiptBtn = document.getElementById('btn-export-receipt');
+    if (exportReceiptBtn) {
+      exportReceiptBtn.onclick = function() {
+        generateReceiptImage({
+          breakdown: breakdown,
+          grandTotal: grandTotal,
+          foodSubtotal: foodSubtotal,
+          totalVat: totalVat,
+          totalSd: totalSd,
+          totalService: totalService,
+          transfers: transfers,
+          restaurantChange: restaurantChange,
+          remainingBill: remainingBill,
+          totalPaid: totalPaid
+        });
+      };
+    }
   }
 
-  function renderResults(breakdown, grandTotal, foodSubtotal, totalVat, totalSd) {
+  /* ── FULL BILL CANVAS RECEIPT GENERATOR ── */
+  var currentReceiptBlob = null;
+  var currentReceiptUrl = null;
+  var currentReceiptFilename = 'splitbill-receipt.png';
+
+  function wrapCanvasText(ctx, text, maxWidth) {
+    var words = String(text || '').split(' ');
+    var lines = [];
+    var current = '';
+    for (var i = 0; i < words.length; i++) {
+      var word = words[i];
+      var testLine = current ? (current + ' ' + word) : word;
+      if (ctx.measureText(testLine).width <= maxWidth) {
+        current = testLine;
+      } else {
+        if (current) lines.push(current);
+        // Handle single ultra-long word
+        if (ctx.measureText(word).width > maxWidth) {
+          var chunk = '';
+          for (var c = 0; c < word.length; c++) {
+            var nextChunk = chunk + word[c];
+            if (ctx.measureText(nextChunk).width > maxWidth && chunk) {
+              lines.push(chunk);
+              chunk = word[c];
+            } else {
+              chunk = nextChunk;
+            }
+          }
+          current = chunk;
+        } else {
+          current = word;
+        }
+      }
+    }
+    if (current) lines.push(current);
+    return lines.length ? lines : [''];
+  }
+
+  function generateReceiptImage(snap) {
+    var canvas = document.createElement('canvas');
+    var ctx = canvas.getContext('2d');
+    var logicalW = 800;
+    var padX = 48;
+    var contentW = logicalW - padX * 2;
+    var scale = 2;
+
+    var fontSans = '"Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+    var fontSerif = '"Instrument Serif", Georgia, serif';
+
+    var peopleById = {};
+    state.people.forEach(function(p) { peopleById[p.id] = p.name; });
+
+    var activeItems = state.items.filter(function(it) {
+      return (parseFloat(it.price) || 0) > 0 || (it.name && it.name.trim().length > 0);
+    });
+
+    // Build layout commands first so we know exact dynamic height
+    var ops = [];
+    var y = 52;
+
+    // 1. Header
+    ops.push(function() {
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '700 34px ' + fontSerif;
+      ctx.textAlign = 'left';
+      ctx.fillText('SplitBill', padX, 78);
+
+      var titleW = ctx.measureText('SplitBill').width;
+      ctx.fillStyle = '#e11d48';
+      ctx.beginPath();
+      ctx.arc(padX + titleW + 8, 72, 4, 0, Math.PI * 2);
+      ctx.fill();
+
+      var now = new Date();
+      var dateStr = now.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) +
+        '  •  ' + now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+      ctx.fillStyle = '#a1a1aa';
+      ctx.font = '500 16px ' + fontSans;
+      ctx.textAlign = 'right';
+      ctx.fillText(dateStr, logicalW - padX, 74);
+
+      ctx.fillStyle = '#71717a';
+      ctx.font = '600 13px ' + fontSans;
+      ctx.textAlign = 'left';
+      ctx.fillText('FULL ITEMIZED RECEIPT', padX, 106);
+
+      ctx.strokeStyle = '#27272a';
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(padX, 126);
+      ctx.lineTo(logicalW - padX, 126);
+      ctx.stroke();
+    });
+    y = 158;
+
+    // 2. Itemized Bill
+    ops.push((function(startY) {
+      return function() {
+        ctx.fillStyle = '#71717a';
+        ctx.font = '700 13px ' + fontSans;
+        ctx.textAlign = 'left';
+        ctx.fillText('ORDERED ITEMS', padX, startY);
+      };
+    })(y));
+    y += 28;
+
+    if (activeItems.length === 0) {
+      ops.push((function(rowY) {
+        return function() {
+          ctx.fillStyle = '#71717a';
+          ctx.font = '400 16px ' + fontSans;
+          ctx.textAlign = 'left';
+          ctx.fillText('No items recorded', padX, rowY);
+        };
+      })(y));
+      y += 30;
+    } else {
+      activeItems.forEach(function(it) {
+        var name = (it.name && it.name.trim().length > 0) ? it.name.trim() : 'Unnamed Item';
+        var priceText = '৳ ' + fmt(parseFloat(it.price) || 0);
+
+        ctx.font = '600 18px ' + fontSans;
+        var priceW = ctx.measureText(priceText).width;
+        var nameLines = wrapCanvasText(ctx, name, contentW - priceW - 24);
+
+        var splitNames = (it.splitWith || []).map(function(pid) { return peopleById[pid]; }).filter(Boolean);
+        var isUnassigned = splitNames.length === 0 && (parseFloat(it.price) || 0) > 0;
+        var splitLabel = isUnassigned
+          ? '└ Unassigned (excluded from totals)'
+          : (splitNames.length > 0 ? '└ Shared by: ' + splitNames.join(', ') : '└ No diners assigned');
+
+        ctx.font = '400 14px ' + fontSans;
+        var splitLines = wrapCanvasText(ctx, splitLabel, contentW - 14);
+
+        var itemStartY = y;
+        ops.push((function(iy, nLines, pText, sLines, unassigned) {
+          return function() {
+            ctx.fillStyle = '#ffffff';
+            ctx.font = '600 18px ' + fontSans;
+            ctx.textAlign = 'left';
+            nLines.forEach(function(ln, idx) {
+              ctx.fillText(ln, padX, iy + idx * 23);
+            });
+
+            ctx.textAlign = 'right';
+            ctx.fillText(pText, logicalW - padX, iy);
+
+            var subY = iy + nLines.length * 23 + 2;
+            ctx.fillStyle = unassigned ? '#f59e0b' : '#a1a1aa';
+            ctx.font = '400 14px ' + fontSans;
+            ctx.textAlign = 'left';
+            sLines.forEach(function(ln, idx) {
+              ctx.fillText(ln, padX + 8, subY + idx * 19);
+            });
+          };
+        })(itemStartY, nameLines, priceText, splitLines, isUnassigned));
+
+        y += nameLines.length * 23 + splitLines.length * 19 + 18;
+      });
+    }
+
+    // Divider before charges
+    y += 6;
+    ops.push((function(divY) {
+      return function() {
+        ctx.strokeStyle = '#27272a';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(padX, divY);
+        ctx.lineTo(logicalW - padX, divY);
+        ctx.stroke();
+      };
+    })(y));
+    y += 28;
+
+    // 3. Charges & Grand Total
+    var chargeRows = [{ label: 'Subtotal', val: '৳ ' + fmt(snap.foodSubtotal), muted: true }];
+    if (snap.totalVat > 0.005) chargeRows.push({ label: 'VAT', val: '৳ ' + fmt(snap.totalVat), muted: true });
+    if (snap.totalSd > 0.005) chargeRows.push({ label: 'SD', val: '৳ ' + fmt(snap.totalSd), muted: true });
+    if (snap.totalService > 0.005) chargeRows.push({ label: 'Service / Tip', val: '৳ ' + fmt(snap.totalService), muted: true });
+
+    chargeRows.forEach(function(row) {
+      ops.push((function(ry, r) {
+        return function() {
+          ctx.fillStyle = '#a1a1aa';
+          ctx.font = '500 17px ' + fontSans;
+          ctx.textAlign = 'left';
+          ctx.fillText(r.label, padX, ry);
+
+          ctx.fillStyle = '#e4e4e7';
+          ctx.textAlign = 'right';
+          ctx.fillText(r.val, logicalW - padX, ry);
+        };
+      })(y, row));
+      y += 28;
+    });
+
+    y += 4;
+    ops.push((function(totY) {
+      return function() {
+        ctx.strokeStyle = '#27272a';
+        ctx.setLineDash([5, 5]);
+        ctx.beginPath();
+        ctx.moveTo(padX, totY);
+        ctx.lineTo(logicalW - padX, totY);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '700 22px ' + fontSans;
+        ctx.textAlign = 'left';
+        ctx.fillText('Grand Total', padX, totY + 34);
+
+        ctx.fillStyle = '#e11d48';
+        ctx.font = '700 24px ' + fontSans;
+        ctx.textAlign = 'right';
+        ctx.fillText('৳ ' + fmt(snap.grandTotal), logicalW - padX, totY + 34);
+      };
+    })(y));
+    y += 62;
+
+    // Divider before Diner Breakdown
+    ops.push((function(divY) {
+      return function() {
+        ctx.strokeStyle = '#27272a';
+        ctx.lineWidth = 1.5;
+        ctx.beginPath();
+        ctx.moveTo(padX, divY);
+        ctx.lineTo(logicalW - padX, divY);
+        ctx.stroke();
+      };
+    })(y));
+    y += 30;
+
+    // 4. Diner Breakdown
+    ops.push((function(secY) {
+      return function() {
+        ctx.fillStyle = '#71717a';
+        ctx.font = '700 13px ' + fontSans;
+        ctx.textAlign = 'left';
+        ctx.fillText('DINER BREAKDOWN', padX, secY);
+      };
+    })(y));
+    y += 28;
+
+    state.people.forEach(function(p) {
+      var pb = snap.breakdown[p.id];
+      var totalStr = '৳ ' + fmt(pb.total);
+      var parts = ['Food ৳ ' + fmt(pb.foodShare)];
+      if (snap.totalVat > 0.005) parts.push('VAT ৳ ' + fmt(pb.vatShare));
+      if (snap.totalSd > 0.005) parts.push('SD ৳ ' + fmt(pb.sdShare));
+      if (snap.totalService > 0.005) parts.push('Service ৳ ' + fmt(pb.serviceShare));
+      if ((parseFloat(p.paid) || 0) > 0) parts.push('Paid ৳ ' + fmt(p.paid));
+
+      ctx.font = '400 14px ' + fontSans;
+      var detailLines = wrapCanvasText(ctx, parts.join('  •  '), contentW);
+
+      ops.push((function(py, name, totStr, dLines) {
+        return function() {
+          ctx.fillStyle = '#ffffff';
+          ctx.font = '600 18px ' + fontSans;
+          ctx.textAlign = 'left';
+          ctx.fillText(name, padX, py);
+
+          ctx.fillStyle = '#a5b4fc';
+          ctx.font = '700 18px ' + fontSans;
+          ctx.textAlign = 'right';
+          ctx.fillText(totStr, logicalW - padX, py);
+
+          ctx.fillStyle = '#a1a1aa';
+          ctx.font = '400 14px ' + fontSans;
+          ctx.textAlign = 'left';
+          dLines.forEach(function(ln, idx) {
+            ctx.fillText(ln, padX, py + 22 + idx * 19);
+          });
+        };
+      })(y, pb.name, totalStr, detailLines));
+
+      y += 26 + detailLines.length * 19 + 14;
+    });
+
+    // 5. Settlement (if any payments recorded)
+    if (snap.totalPaid > 0) {
+      y += 4;
+      ops.push((function(divY) {
+        return function() {
+          ctx.strokeStyle = '#27272a';
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(padX, divY);
+          ctx.lineTo(logicalW - padX, divY);
+          ctx.stroke();
+        };
+      })(y));
+      y += 30;
+
+      ops.push((function(secY) {
+        return function() {
+          ctx.fillStyle = '#71717a';
+          ctx.font = '700 13px ' + fontSans;
+          ctx.textAlign = 'left';
+          ctx.fillText('SETTLEMENT', padX, secY);
+        };
+      })(y));
+      y += 28;
+
+      var settleLines = [];
+      if (snap.restaurantChange > 0.01) {
+        settleLines.push({ text: 'Restaurant Change: ৳ ' + fmt(snap.restaurantChange), color: '#34d399', bold: true });
+      } else if (snap.remainingBill > 0.01) {
+        settleLines.push({ text: 'Balance Due to Restaurant: ৳ ' + fmt(snap.remainingBill), color: '#f59e0b', bold: true });
+      }
+
+      var rPayouts = (snap.transfers || []).filter(function(t) { return t.isRestaurantPayer; });
+      var pTransfers = (snap.transfers || []).filter(function(t) { return !t.isRestaurantPayer; });
+
+      rPayouts.forEach(function(t) {
+        settleLines.push({ text: '• ' + t.to + ' collects ৳ ' + fmt(t.amount) + ' from restaurant', color: '#34d399', bold: false });
+      });
+      pTransfers.forEach(function(t) {
+        settleLines.push({ text: '• ' + t.from + ' pays ' + t.to + ': ৳ ' + fmt(t.amount), color: '#ffffff', bold: false });
+      });
+      if (settleLines.length === 0) {
+        settleLines.push({ text: 'All shares settled in full. No transfers required.', color: '#a1a1aa', bold: false });
+      }
+
+      settleLines.forEach(function(sl) {
+        ctx.font = (sl.bold ? '600 ' : '500 ') + '16px ' + fontSans;
+        var wrapped = wrapCanvasText(ctx, sl.text, contentW);
+        ops.push((function(sy, wLines, color, bold) {
+          return function() {
+            ctx.fillStyle = color;
+            ctx.font = (bold ? '600 ' : '500 ') + '16px ' + fontSans;
+            ctx.textAlign = 'left';
+            wLines.forEach(function(ln, idx) {
+              ctx.fillText(ln, padX, sy + idx * 22);
+            });
+          };
+        })(y, wrapped, sl.color, sl.bold));
+        y += wrapped.length * 22 + 8;
+      });
+    }
+
+    // 6. Footer
+    y += 12;
+    ops.push((function(fy) {
+      return function() {
+        ctx.strokeStyle = '#27272a';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(padX, fy);
+        ctx.lineTo(logicalW - padX, fy);
+        ctx.stroke();
+
+        ctx.fillStyle = '#71717a';
+        ctx.font = '500 14px ' + fontSans;
+        ctx.textAlign = 'center';
+        ctx.fillText('ahnafpatwary.github.io/splitbill', logicalW / 2, fy + 28);
+      };
+    })(y));
+    y += 58;
+
+    // Set final canvas dimensions and draw
+    canvas.width = logicalW * scale;
+    canvas.height = y * scale;
+    ctx.scale(scale, scale);
+
+    ctx.fillStyle = '#09090b';
+    ctx.fillRect(0, 0, logicalW, y);
+
+    // Subtle outer border
+    ctx.strokeStyle = '#1f1f23';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(12, 12, logicalW - 24, y - 24);
+
+    ops.forEach(function(fn) { fn(); });
+
+    canvas.toBlob(function(blob) {
+      if (!blob) {
+        showToast('Could not generate receipt image');
+        return;
+      }
+      if (currentReceiptUrl) URL.revokeObjectURL(currentReceiptUrl);
+      currentReceiptBlob = blob;
+      currentReceiptUrl = URL.createObjectURL(blob);
+      var ts = new Date().toISOString().replace(/[:.]/g, '-').slice(0, 16);
+      currentReceiptFilename = 'splitbill-receipt-' + ts + '.png';
+
+      var imgEl = document.getElementById('receipt-preview-img');
+      if (imgEl) imgEl.src = currentReceiptUrl;
+
+      var shareBtn = document.getElementById('btn-receipt-share');
+      if (shareBtn) {
+        var canShareFiles = false;
+        try {
+          var testFile = new File([blob], currentReceiptFilename, { type: 'image/png' });
+          canShareFiles = !!(navigator.share && navigator.canShare && navigator.canShare({ files: [testFile] }));
+        } catch (e) {
+          canShareFiles = false;
+        }
+        shareBtn.style.display = canShareFiles ? 'inline-flex' : 'none';
+      }
+
+      openReceiptModal();
+    }, 'image/png');
+  }
+
+  function openReceiptModal() {
+    var modal = document.getElementById('receipt-modal');
+    if (!modal) return;
+    modal.style.display = 'flex';
+    setTimeout(function() { modal.classList.add('open'); }, 10);
+  }
+
+  function closeReceiptModal() {
+    var modal = document.getElementById('receipt-modal');
+    if (!modal) return;
+    modal.classList.remove('open');
+    setTimeout(function() { modal.style.display = 'none'; }, 200);
+  }
+
+  function renderResults(breakdown, grandTotal, foodSubtotal, totalVat, totalSd, totalService) {
     var display = document.getElementById('results-display');
     var grid = display.querySelector('.cards-grid');
     var existingCards = grid ? grid.querySelectorAll('.res-card') : [];
@@ -2170,7 +2718,8 @@ body {
         details.innerHTML = 
           '<div class="breakdown-row"><span>Food:</span><span class="val-food">৳ ' + fmt(pb.foodShare) + '</span></div>' +
           '<div class="breakdown-row"><span>VAT:</span><span class="val-vat">৳ ' + fmt(pb.vatShare) + '</span></div>' +
-          '<div class="breakdown-row"><span>SD:</span><span class="val-sd">৳ ' + fmt(pb.sdShare) + '</span></div>';
+          '<div class="breakdown-row"><span>SD:</span><span class="val-sd">৳ ' + fmt(pb.sdShare) + '</span></div>' +
+          '<div class="breakdown-row"><span>Service:</span><span class="val-service">৳ ' + fmt(pb.serviceShare) + '</span></div>';
 
         var paidRow = document.createElement('div');
         paidRow.className = 'res-card-paid-row';
@@ -2210,6 +2759,8 @@ body {
         card.querySelector('.val-food').textContent = '৳ ' + fmt(pb.foodShare);
         card.querySelector('.val-vat').textContent = '৳ ' + fmt(pb.vatShare);
         card.querySelector('.val-sd').textContent = '৳ ' + fmt(pb.sdShare);
+        var svcEl = card.querySelector('.val-service');
+        if (svcEl) svcEl.textContent = '৳ ' + fmt(pb.serviceShare);
 
         var paidInput = card.querySelector('.paid-input');
         if (document.activeElement !== paidInput) {
@@ -2239,7 +2790,7 @@ body {
       }
     });
 
-    renderSettlement(breakdown, grandTotal, foodSubtotal, totalVat, totalSd);
+    renderSettlement(breakdown, grandTotal, foodSubtotal, totalVat, totalSd, totalService);
   }
 
   // Listeners
@@ -2271,8 +2822,50 @@ body {
   }
 
   document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape') closeResetModal();
+    if (e.key === 'Escape') {
+      closeResetModal();
+      closeReceiptModal();
+    }
   });
+
+  var receiptModalEl = document.getElementById('receipt-modal');
+  if (receiptModalEl) {
+    receiptModalEl.addEventListener('click', function(e) {
+      if (e.target === this) closeReceiptModal();
+    });
+  }
+  var receiptCloseBtn = document.getElementById('btn-receipt-close');
+  if (receiptCloseBtn) receiptCloseBtn.addEventListener('click', closeReceiptModal);
+
+  var receiptDownloadBtn = document.getElementById('btn-receipt-download');
+  if (receiptDownloadBtn) {
+    receiptDownloadBtn.addEventListener('click', function() {
+      if (!currentReceiptUrl) return;
+      var a = document.createElement('a');
+      a.href = currentReceiptUrl;
+      a.download = currentReceiptFilename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      showToast('Receipt PNG downloaded');
+    });
+  }
+
+  var receiptShareBtn = document.getElementById('btn-receipt-share');
+  if (receiptShareBtn) {
+    receiptShareBtn.addEventListener('click', function() {
+      if (!currentReceiptBlob || !navigator.share) return;
+      var file = new File([currentReceiptBlob], currentReceiptFilename, { type: 'image/png' });
+      navigator.share({
+        title: 'SplitBill Receipt',
+        files: [file]
+      }).catch(function(err) {
+        if (err && err.name !== 'AbortError') {
+          showToast('Could not share receipt image');
+        }
+      });
+    });
+  }
 
   var confirmBtn = document.getElementById('btn-modal-confirm');
   if (confirmBtn) {

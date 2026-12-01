@@ -4,6 +4,22 @@ All notable changes and milestones for the SplitBill web application are documen
 
 ---
 
+## [v4] - 2026-12-01
+
+### Added
+- **Service Charge / Tip Field:** Expanded the taxes section to **Taxes & Charges**, adding a 3rd card for **Service / Tip** supporting both **Amount (`৳`)** and **Rate (`%`)**, apportioned proportionally across diners and reflected across totals, breakdown cards, settlement, and exports.
+- **Full Bill Receipt Image Export:** Offline HTML5 Canvas generator that renders a 2× Retina PNG receipt showing the header & timestamp, every ordered item and who shared it, Subtotal/VAT/SD/Service/Grand Total, individual diner breakdowns, and settlement details.
+- **Receipt Preview Modal:** In-app preview dialog with **Download PNG** and **Share** (via Web Share API when supported).
+
+### Changed
+- **Summary Totals Bar:** Expanded to 5 overview metrics (`Subtotal`, `VAT`, `SD`, `Service`, `Total`) with a full-width Grand Total card on mobile.
+- **Summary Actions:** Added **Full Bill Receipt** alongside **Copy Summary** in a responsive action grid.
+
+### Preserved
+- `index_v3.html` archived to preserve the complete v3 release snapshot.
+
+---
+
 ## [v3] - 2026-11-25
 
 ### Added

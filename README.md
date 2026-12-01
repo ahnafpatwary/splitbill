@@ -1,6 +1,6 @@
 # SplitBill
 
-A lightweight web application designed for group dining. Calculate exact, fair food shares and proportionally apportion lump-sum taxes (VAT & SD) without accounts, apps, or data collection.
+A lightweight web application designed for group dining. Calculate exact, fair food shares and proportionally apportion lump-sum or percentage-based charges (VAT, SD, and Service / Tip) without accounts or apps.
 
 **Live → [ahnafpatwary.github.io/splitbill](https://ahnafpatwary.github.io/splitbill)**
 
@@ -9,7 +9,8 @@ A lightweight web application designed for group dining. Calculate exact, fair f
 ## Features
 
 - **Fast Group Assignment**: Add people and dishes in seconds.
-- **Proportional Tax Distribution**: Accurately splits lump-sum VAT and Supplementary Duty (SD) based on individual food expenditure.
+- **Proportional Tax & Charge Distribution**: Accurately splits VAT, Supplementary Duty (SD), and Service Charge / Tip (by amount or percentage) based on individual food expenditure.
+- **Full Bill Receipt Image**: Generate and download or share a crisp, itemized PNG receipt straight from your browser—100% offline.
 - **Minimum-Transaction Settlement**: Solves peer debts and restaurant change together with the fewest possible transfers.
 - **Live Net Balances**: Record who paid what to see real-time net balances and peer transfers.
 - **Instant Calculation**: Computes live as you type—no submit or calculate buttons.
